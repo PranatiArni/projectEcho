@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project ECHO</title>
+<meta name="description" content="Project ECHO: career readiness for neurodivergent students. Practice interview questions, decode what interviewers are really asking, and learn the unwritten rules of work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap">
+<style>
+/* Layout: one calm column with a sound-wave motif; three views (Home, Interview Decoder, Workplace Guides) switched by tabs. Lexend chosen for readability. */
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #F6F8FD;
+  --surface-pink: #FDEFF8;
+  --fg: #172033;
+  --muted: #5A6378;
+  --line: #DDE3F0;
+  --navy: #14286E;
+  --pink: #D94FAA;
+  --pink-soft: #F6C9E7;
+  --blue-soft: #C9DBF5;
+  --on-navy: #FFFFFF;
+  --font: "Lexend", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1424; --surface: #171E33; --surface-pink: #2A1B2A; --fg: #E9ECF5; --muted: #A3ABC0;
+    --line: #2A3350; --navy: #9DB6FF; --pink: #F07CC6; --pink-soft: #5A2D4D; --blue-soft: #2B3A63; --on-navy: #0F1424;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1424; --surface: #171E33; --surface-pink: #2A1B2A; --fg: #E9ECF5; --muted: #A3ABC0;
+  --line: #2A3350; --navy: #9DB6FF; --pink: #F07CC6; --pink-soft: #5A2D4D; --blue-soft: #2B3A63; --on-navy: #0F1424;
+  color-scheme: dark;
+}
+
+html { font-size: 17px; }
+html.large { font-size: 20px; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 920px; margin: 0 auto; }
+a { color: var(--navy); }
+:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.2; text-wrap: balance; margin: 0; }
+
+/* header */
+header.top {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding-block: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; color: var(--navy); text-decoration: none; margin-right: auto; }
+.brand .mini { display: flex; gap: 3px; align-items: center; height: 22px; }
+.brand .mini span { width: 4px; border-radius: 2px; background: var(--pink); }
+.brand .mini span:nth-child(even) { background: var(--navy); }
+nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+nav.tabs a {
+  text-decoration: none; color: var(--fg); font-weight: 500; padding: 8px 14px; border-radius: 999px; font-size: 0.92rem;
+}
+nav.tabs a[aria-current="page"] { background: var(--navy); color: var(--on-navy); }
+.textsize { display: flex; gap: 4px; }
+.textsize button {
+  font: inherit; font-size: 0.85rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  border-radius: 8px; padding: 6px 10px; cursor: pointer;
+}
+.textsize button[aria-pressed="true"] { border-color: var(--navy); color: var(--navy); font-weight: 600; }
+
+main { padding-block: 32px 56px; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; font-weight: 600; color: var(--pink); }
+.lead { color: var(--muted); max-width: 62ch; margin: 10px 0 0; }
+
+/* hero */
+.hero { display: grid; gap: 22px; padding-block: 8px 28px; }
+.hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); color: var(--navy); font-weight: 700; max-width: 18ch; }
+.hero h1 em { font-style: normal; color: var(--pink); }
+.wave { display: flex; align-items: center; gap: 5px; height: 72px; max-width: 100%; overflow: hidden; }
+.wave span { flex: 0 0 6px; border-radius: 3px; background: var(--navy); }
+.wave span.quiet { background: var(--pink-soft); }
+.wave span.back { background: var(--pink); }
+.acr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.acr div { border-top: 3px solid var(--navy); padding-top: 10px; }
+.acr div:nth-child(even) { border-color: var(--pink); }
+.acr b { font-size: 1.6rem; color: var(--navy); display: block; line-height: 1; }
+.acr div:nth-child(even) b { color: var(--pink); }
+.acr small { color: var(--muted); font-size: 0.85rem; }
+
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.card {
+  display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0;
+}
+.card:hover { border-color: var(--navy); }
+.card h3 { color: var(--navy); font-size: 1.1rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.card .go { margin-top: auto; font-weight: 600; color: var(--pink); font-size: 0.9rem; }
+
+.section { margin-top: 44px; }
+.section h2 { font-size: 1.45rem; color: var(--navy); }
+.steps { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.steps li { min-width: 0; }
+.steps .n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--pink); color: #fff; font-weight: 700; font-size: 0.85rem; }
+.steps li:nth-child(even) .n { background: var(--navy); color: var(--on-navy); }
+.steps h3 { font-size: 1rem; margin: 8px 0 4px; }
+.steps p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+.note {
+  margin-top: 36px; background: var(--surface-pink); border-radius: 14px; padding: 18px 20px; font-size: 0.92rem;
+}
+
+/* decoder */
+.decoder { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 22px; margin-top: 24px; }
+.qlist { display: flex; flex-direction: column; gap: 6px; }
+.qlist button {
+  font: inherit; text-align: left; font-size: 0.92rem; padding: 11px 14px; border-radius: 10px; cursor: pointer;
+  background: var(--surface); color: var(--fg); border: 1px solid var(--line);
+}
+.qlist button[aria-selected="true"] { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.panel { min-width: 0; }
+.panel .q { font-size: clamp(1.3rem, 3.4vw, 1.75rem); color: var(--navy); font-weight: 600; }
+.formats { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+.formats button {
+  font: inherit; font-size: 0.85rem; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+.formats button[aria-pressed="true"] { border-color: var(--pink); background: var(--surface-pink); color: var(--fg); font-weight: 600; }
+.block { margin-top: 18px; }
+.block h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--pink); margin-bottom: 6px; }
+.block p { margin: 0; }
+.really { background: var(--surface); border-left: 4px solid var(--navy); padding: 14px 16px; border-radius: 0 10px 10px 0; }
+ol.frame { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; }
+.example { background: var(--surface-pink); padding: 14px 16px; border-radius: 10px; font-style: italic; }
+.tip { color: var(--muted); font-size: 0.9rem; }
+.vid {
+  display: block; width: 100%; aspect-ratio: 16 / 9; max-width: 100%; border: 0;
+  border-radius: 12px; background: #000;
+}
+.practice textarea {
+  width: 100%; box-sizing: border-box; min-height: 90px; font: inherit; font-size: 0.95rem; padding: 12px;
+  border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); resize: vertical;
+}
+
+/* guides */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.filters button {
+  font: inherit; font-size: 0.85rem; padding: 7px 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--fg);
+}
+.filters button[aria-pressed="true"] { background: var(--navy); color: var(--on-navy); border-color: var(--navy); }
+.guides { display: grid; gap: 12px; margin-top: 18px; }
+details.guide { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+details.guide summary {
+  list-style: none; cursor: pointer; padding: 16px 18px; display: flex; gap: 14px; align-items: center;
+}
+details.guide summary::-webkit-details-marker { display: none; }
+.tag { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pink); }
+details.guide h3 { font-size: 1.05rem; color: var(--navy); }
+.plus { margin-left: auto; font-weight: 700; color: var(--navy); font-size: 1.2rem; transition: transform .2s; }
+details[open] .plus { transform: rotate(45deg); }
+.gbody { padding: 0 18px 18px; display: grid; gap: 14px; }
+.gbody ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 4px; }
+.say { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.say b { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--pink); margin-bottom: 4px; }
+.listen {
+  font: inherit; font-size: 0.85rem; align-self: start; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--navy); background: transparent; color: var(--navy);
+}
+
+footer { border-top: 1px solid var(--line); padding-block: 22px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 760px) {
+  .cards, .steps { grid-template-columns: minmax(0, 1fr); }
+  .acr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .decoder { grid-template-columns: minmax(0, 1fr); }
+  .qlist { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+  .qlist button { flex: 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Project ECHO home">
+      <span class="mini" aria-hidden="true"><span style="height:8px"></span><span style="height:16px"></span><span style="height:22px"></span><span style="height:12px"></span><span style="height:18px"></span></span>
+      Project ECHO
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#home" data-view="home">Home</a>
+      <a href="#decoder" data-view="decoder">Interview Decoder</a>
+      <a href="#guides" data-view="guides">Workplace Guides</a>
+    </nav>
+    <div class="textsize" role="group" aria-label="Text size">
+      <button id="ts-normal" type="button" aria-pressed="true">A</button>
+      <button id="ts-large" type="button" aria-pressed="false">A+</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section id="view-home" data-page="home">
+    <div class="hero">
+      <span class="eyebrow">Career readiness for neurodivergent students</span>
+      <h1>Every voice has potential. Every opportunity deserves <em>to be heard.</em></h1>
+      <div class="wave" id="heroWave" aria-hidden="true"></div>
+      <p class="lead">In high school, you have a team behind you. After graduation, you go into job interviews on your own. Project ECHO helps you practice first, with real HR professionals, clear guides, and a plan for what comes next.</p>
+      <div class="acr" aria-label="What ECHO stands for">
+        <div><b>E</b><small>Employment readiness</small></div>
+        <div><b>C</b><small>Communication and self-advocacy</small></div>
+        <div><b>H</b><small>Human connection</small></div>
+        <div><b>O</b><small>Opportunities</small></div>
+      </div>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="#decoder">
+        <span class="tag">Practice</span>
+        <h3>Interview Decoder</h3>
+        <p>Pick a common interview question and see what the interviewer is really asking, plus a simple way to answer.</p>
+        <span class="go">Open the decoder</span>
+      </a>
+      <a class="card" href="#guides">
+        <span class="tag">Learn</span>
+        <h3>Workplace Guides</h3>
+        <p>Step-by-step guides to the unwritten rules of work, like asking for help or writing a professional email.</p>
+        <span class="go">Read the guides</span>
+      </a>
+      <a class="card" href="#guides" data-filter="Self-advocacy">
+        <span class="tag">Plan</span>
+        <h3>Asking for What You Need</h3>
+        <p>Learn what workplace accommodations are and practice explaining what helps you work best.</p>
+        <span class="go">Start here</span>
+      </a>
+    </div>
+
+    <div class="section">
+      <span class="eyebrow">How the program works</span>
+      <h2>Four steps, in order</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><h3>Sound Check</h3><p>A first practice interview so we know where you are starting.</p></li>
+        <li><span class="n">2</span><h3>Amplify</h3><p>Workshop sessions with a DECA Job Buddy, in the format that works for you.</p></li>
+        <li><span class="n">3</span><h3>Resonate</h3><p>A final interview with HR professionals and a Work Showcase with local employers.</p></li>
+        <li><span class="n">4</span><h3>Echo Forward</h3><p>A Next Step Plan with your family and counselor, so support continues.</p></li>
+      </ol>
+    </div>
+
+    <div class="note">
+      <strong>Learn your way.</strong> Read the steps, or listen to them out loud. Use the A+ button at the top for bigger text.
+    </div>
+  </section>
+
+  <!-- DECODER -->
+  <section id="view-decoder" data-page="decoder" hidden>
+    <span class="eyebrow">Interview Decoder</span>
+    <h2 style="font-size:1.8rem;color:var(--navy);margin-top:6px">What is the interviewer really asking?</h2>
+    <p class="lead">Interview questions often mean more than they say. Pick a question to see what it means and how to answer it.</p>
+    <div class="decoder">
+      <div class="qlist" role="tablist" aria-label="Interview questions" id="qlist"></div>
+      <div class="panel" id="qpanel" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section id="view-guides" data-page="guides" hidden>
+    <span class="eyebrow">Workplace Guides</span>
+    <h2 style="font-size:1.8rem;color:var(--navy);margin-top:6px">The unwritten rules of work, written down</h2>
+    <p class="lead">Most workplaces expect things nobody explains. These guides spell them out step by step, with words you can use.</p>
+    <div class="filters" role="group" aria-label="Filter guides" id="filters"></div>
+    <div class="guides" id="guides"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Project ECHO &nbsp;&middot;&nbsp; Reedy High School DECA</div>
+</footer>
+
+<script>
+(function () {
+  // ---------- sound wave
+  var wave = document.getElementById("heroWave");
+  for (var i = 0; i < 64; i++) {
+    var cls = "", h;
+    if (i < 24) { h = 18 + Math.round(Math.abs(Math.sin(i * 0.9)) * 48); }
+    else if (i < 38) { h = 6; cls = "quiet"; }
+    else { h = 14 + Math.round(Math.abs(Math.sin(i * 1.3)) * 50); cls = "back"; if (i % 2) cls = ""; }
+    var s = document.createElement("span");
+    s.style.height = h + "px";
+    if (cls) s.className = cls;
+    wave.appendChild(s);
+  }
+
+  // ---------- text size
+  var root = document.documentElement;
+  var tsN = document.getElementById("ts-normal"), tsL = document.getElementById("ts-large");
+  function setSize(big) {
+    root.classList.toggle("large", big);
+    tsN.setAttribute("aria-pressed", String(!big));
+    tsL.setAttribute("aria-pressed", String(big));
+    try { localStorage.setItem("echo-large", big ? "1" : "0"); } catch (e) {}
+  }
+  tsN.addEventListener("click", function () { setSize(false); });
+  tsL.addEventListener("click", function () { setSize(true); });
+  try { if (localStorage.getItem("echo-large") === "1") setSize(true); } catch (e) {}
+
+  // ---------- read aloud
+  function speak(text) {
+    try {
+      if (!("speechSynthesis" in window)) return false;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // ---------- video models
+  // Paste a URL next to a question number to turn on its "Watch" tab.
+  // Use a video file sitting next to this page ("interview-1.mp4"), or a
+  // YouTube embed link in the form https://www.youtube.com/embed/VIDEO_ID
+  // Leave a line empty and that question just shows Read and Listen.
+  var VIDEOS = {
+    0: "",  // Tell me about yourself.
+    1: "",  // Why do you want to work here?
+    2: "",  // What is your greatest strength?
+    3: "",  // Tell me about a time you solved a problem.
+    4: "",  // Where do you see yourself in five years?
+    5: "",  // How do you handle feedback?
+    6: ""   // Do you have any questions for us?
+  };
+  function videoFor(i) {
+    var u = VIDEOS[i];
+    return u && u.trim() ? u.trim() : "";
+  }
+  function videoBlock(u) {
+    if (/\.(mp4|webm|ogv|mov)(\?|#|$)/i.test(u)) {
+      return '<div class="block"><video class="vid" controls preload="metadata" src="' + u + '"></video></div>';
+    }
+    return '<div class="block"><iframe class="vid" src="' + u + '" title="Video model for this question" allowfullscreen loading="lazy"></iframe></div>';
+  }
+
+  // ---------- decoder data
+  var Q = [
+    { q: "Tell me about yourself.",
+      really: "They want a short summary of who you are as a worker: what you are good at, what you have done, and why you are interested in this job. They are not asking for your life story.",
+      frame: ["Start with where you are now (school, grade, program).", "Name one or two strengths, with a real example.", "Finish with why you are interested in this job."],
+      example: "I'm a senior at Reedy High School. I'm very organized, and I keep track of supplies for our school store every week. I'm interested in this job because I like work where accuracy matters.",
+      tip: "Keep it to about 30 to 60 seconds. Practice it out loud until it feels comfortable." },
+    { q: "Why do you want to work here?",
+      really: "They want to know you learned a little about the business and that you will stay and care about the work.",
+      frame: ["Say one thing you know or like about the business.", "Connect it to something you enjoy or are good at.", "Say what you hope to learn."],
+      example: "I've been to your store a lot, and it's always well organized. I like keeping things in order, and I'd like to learn how a store manages its inventory.",
+      tip: "Look at the business's website before the interview so you have one real detail to mention." },
+    { q: "What is your greatest strength?",
+      really: "They want one strength that matters for this job, and proof that it is true.",
+      frame: ["Name one strength.", "Give a real example of when you used it.", "Say how it would help in this job."],
+      example: "My greatest strength is attention to detail. In my DECA project, I checked every entry in our sign-up sheet and caught three mistakes before we sent it out. That would help me with data entry here.",
+      tip: "One strength with an example is better than a list of five without examples." },
+    { q: "Tell me about a time you solved a problem.",
+      really: "They want a short story that shows what you do when something goes wrong.",
+      frame: ["The situation: what was the problem?", "Your action: what did you do?", "The result: what happened because of it?"],
+      example: "Our group project was falling behind. I made a checklist with deadlines for each person, and we finished two days early.",
+      tip: "School, clubs, sports, volunteering, and home all count as real examples." },
+    { q: "Where do you see yourself in five years?",
+      really: "They want to know if you have goals and if this job fits with them. You do not need an exact plan.",
+      frame: ["Name a skill or area you want to grow in.", "Connect this job to that goal."],
+      example: "I'd like to be working in an office, maybe in bookkeeping. This job would help me build the organization and computer skills I need for that.",
+      tip: "It is fine to say you are still exploring. Focus on what you want to learn." },
+    { q: "How do you handle feedback?",
+      really: "They want to know you can hear what to improve without getting upset, and that you will use it.",
+      frame: ["Say that feedback helps you get better.", "Give an example of feedback you used.", "Say what changed."],
+      example: "I like knowing how to improve. My teacher told me my emails were too long, so I started using three short sentences, and now my emails are clearer.",
+      tip: "Feedback is about the work, not about you as a person." },
+    { q: "Do you have any questions for us?",
+      really: "They want to see that you are interested. Saying no can sound like you do not care about the job.",
+      frame: ["Ask one or two prepared questions.", "Ask about the work, the team, or training."],
+      example: "What does a normal day look like in this job? How will I be trained when I start?",
+      tip: "Write your questions down before the interview. It is fine to read them from your notes." }
+  ];
+
+  var qlist = document.getElementById("qlist"), panel = document.getElementById("qpanel");
+  var current = 0, fmt = "read";
+
+  function renderPanel() {
+    var d = Q[current];
+    var vurl = videoFor(current);
+    if (fmt === "watch" && !vurl) fmt = "read";
+    var html = '<div class="q">' + d.q + '</div>' +
+      '<div class="formats" role="group" aria-label="Choose a format">' +
+      '<button type="button" data-fmt="read" aria-pressed="' + (fmt === "read") + '">Read</button>' +
+      '<button type="button" data-fmt="listen" aria-pressed="' + (fmt === "listen") + '">Listen</button>' +
+      (vurl ? '<button type="button" data-fmt="watch" aria-pressed="' + (fmt === "watch") + '">Watch</button>' : '') +
+      '</div>';
+    if (fmt === "watch" && vurl) {
+      html += videoBlock(vurl);
+    }
+    html += '<div class="block"><h3>What they are really asking</h3><p class="really">' + d.really + '</p></div>' +
+      '<div class="block"><h3>A simple way to answer</h3><ol class="frame">' +
+      d.frame.map(function (f) { return "<li>" + f + "</li>"; }).join("") + '</ol></div>' +
+      '<div class="block"><h3>Example answer</h3><p class="example">' + d.example + '</p></div>' +
+      '<div class="block"><p class="tip">Tip: ' + d.tip + '</p></div>' +
+      '<div class="block practice"><h3>Your turn</h3><label for="mine-' + current + '" class="tip">Write your own answer using the steps above.</label>' +
+      '<textarea id="mine-' + current + '" placeholder="Type your answer here"></textarea></div>';
+    panel.innerHTML = html;
+    var ta = document.getElementById("mine-" + current);
+    try { ta.value = localStorage.getItem("echo-ans-" + current) || ""; } catch (e) {}
+    ta.addEventListener("input", function () { try { localStorage.setItem("echo-ans-" + current, ta.value); } catch (e) {} });
+    panel.querySelectorAll(".formats button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        fmt = b.getAttribute("data-fmt");
+        renderPanel();
+        if (fmt === "listen") {
+          speak(d.q + ". What they are really asking. " + d.really + " A simple way to answer. " + d.frame.join(" ") + " Example answer. " + d.example);
+        }
+      });
+    });
+  }
+  Q.forEach(function (d, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("role", "tab"); b.id = "q-" + i;
+    b.textContent = d.q;
+    b.setAttribute("aria-selected", String(i === 0));
+    b.addEventListener("click", function () {
+      current = i;
+      qlist.querySelectorAll("button").forEach(function (x, j) { x.setAttribute("aria-selected", String(j === i)); });
+      try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+      renderPanel();
+    });
+    qlist.appendChild(b);
+  });
+  renderPanel();
+
+  // ---------- guides data
+  var G = [
+    { cat: "Communication", t: "Greeting your manager and coworkers",
+      steps: ["Say hello when you arrive, even if it is quick.", "Use the person's name if you know it.", "A short wave or nod is fine if someone is busy."],
+      say: "Good morning, Ms. Rivera." },
+    { cat: "Communication", t: "Asking for help",
+      steps: ["Try the task first, then ask if you are still stuck.", "Wait for a good moment, when the person is not with a customer.", "Say exactly what you are stuck on.", "Repeat the answer back to check you understood."],
+      say: "Excuse me, do you have a minute? I'm not sure how to enter a return in the system. Could you show me once?" },
+    { cat: "Communication", t: "Writing a professional email",
+      steps: ["Write a clear subject line.", "Start with a greeting and the person's name.", "Keep it to three or four short sentences.", "End with a thank-you and your full name."],
+      say: "Subject: Question about Saturday shift\n\nHi Mr. Patel,\nI'm scheduled for Saturday at 9. Could I start at 10 instead because of a school event? Thank you,\nJordan Reed" },
+    { cat: "Feedback", t: "Receiving feedback",
+      steps: ["Listen until the person is finished.", "Thank them, even if it is hard to hear.", "Ask a question if you are not sure what to change.", "Use the feedback next time."],
+      say: "Thank you for telling me. Should I fold the shirts this way from now on?" },
+    { cat: "Self-advocacy", t: "Asking for an accommodation",
+      steps: ["Know what helps you work best, like written instructions or a quieter space.", "Ask your manager privately.", "Explain how it helps you do the job well.", "You do not have to share a diagnosis to ask."],
+      say: "I work best when I have instructions in writing. Could you send me the steps for closing the register?" },
+    { cat: "Self-advocacy", t: "Telling someone you need a break",
+      steps: ["Know your scheduled break times.", "If you need a short break early, tell your manager briefly.", "Say when you will be back."],
+      say: "I need a quick five-minute break. I'll be back at 2:15." },
+    { cat: "Schedules", t: "Being late or calling in sick",
+      steps: ["Tell your manager as early as you can, before your shift starts.", "Use the method your workplace asked you to use: call, text, or app.", "Say when you expect to arrive, or that you will not make it."],
+      say: "Hi, this is Maria. I'm running about 15 minutes late because my bus was delayed. I'll be there by 4:15." }
+  ];
+  var cats = ["All"].concat(G.map(function (g) { return g.cat; }).filter(function (c, i, a) { return a.indexOf(c) === i; }));
+  var filtersEl = document.getElementById("filters"), guidesEl = document.getElementById("guides");
+  var activeCat = "All";
+  function renderGuides() {
+    filtersEl.innerHTML = "";
+    cats.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = c; b.setAttribute("aria-pressed", String(c === activeCat));
+      b.addEventListener("click", function () { activeCat = c; renderGuides(); });
+      filtersEl.appendChild(b);
+    });
+    guidesEl.innerHTML = "";
+    G.filter(function (g) { return activeCat === "All" || g.cat === activeCat; }).forEach(function (g) {
+      var d = document.createElement("details");
+      d.className = "guide";
+      d.innerHTML = '<summary><div><span class="tag">' + g.cat + '</span><h3>' + g.t + '</h3></div><span class="plus" aria-hidden="true">+</span></summary>' +
+        '<div class="gbody"><ol>' + g.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + '</ol>' +
+        '<div class="say"><b>You could say</b>' + g.say.replace(/\n/g, "<br>") + '</div>' +
+        '<button type="button" class="listen">Listen to this guide</button></div>';
+      d.querySelector(".listen").addEventListener("click", function () {
+        speak(g.t + ". " + g.steps.join(" ") + " You could say: " + g.say);
+      });
+      guidesEl.appendChild(d);
+    });
+  }
+  renderGuides();
+
+  // ---------- routing
+  var views = ["home", "decoder", "guides"];
+  function show() {
+    var v = (location.hash || "#home").slice(1);
+    if (views.indexOf(v) < 0) v = "home";
+    views.forEach(function (name) { document.getElementById("view-" + name).hidden = name !== v; });
+    document.querySelectorAll("nav.tabs a").forEach(function (a) {
+      if (a.getAttribute("data-view") === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("[data-filter]").forEach(function (a) {
+    a.addEventListener("click", function () { activeCat = a.getAttribute("data-filter"); renderGuides(); });
+  });
+  window.addEventListener("hashchange", show);
+  show();
+})();
+</script>
+
+</body>
+</html>
